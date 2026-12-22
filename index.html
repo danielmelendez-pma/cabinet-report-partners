@@ -26,6 +26,20 @@
     }());
   </script>
   <link rel="stylesheet" href="cabinet-header.css?v=20261111-83">
+
+<script>
+(function () {
+  if (location.hostname !== "danielmelendez-pma.github.io") return;
+  var base = "/cabinet-report-partners/";
+  var path = location.pathname;
+  if (path !== base + "index.html" && path !== base && path !== base.slice(0,-1)) return;
+  var target = "/";
+  var section = location.hash.slice(1);
+  try { section = decodeURIComponent(section); } catch (e) {}
+  if (["inicio","que-es","modelo","roles","planes","simulador","dudas","participar"].indexOf(section) !== -1) target = "/partners.html";
+  location.replace("https://cabinet.report" + target + location.search + location.hash);
+}());
+</script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido principal</a>
